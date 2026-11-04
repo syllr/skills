@@ -1,8 +1,8 @@
 # 1. 文档描述
 
 <!-- 生成提示:begin -->
-写清本文档覆盖什么（数据模型清单、存储选型与拓扑、数据全景图）与不覆盖什么（各模型内部的数据资产、存储实体与数据流转见同目录
-`{域}.md`；模型（聚合）间的引用与依赖见 `docs/L2/domain/`；技术选型理由、日志 / 备份 / 运行产物与部署归对应文档）。
+写清本文档覆盖什么（数据模型清单、存储选型与拓扑、数据全景图）与不覆盖什么（各模型内部的数据资产、存储实体与数据流转见各域目录下的
+`DATA-MODEL.md`；模型（聚合）间的引用与依赖见 `docs/L2/DOMAIN-MAP.md`；技术选型理由、日志 / 备份 / 运行产物与部署归对应文档）。
 `{...}` 是待替换的元变量，不留在产物中。
 <!-- 生成提示:end -->
 
@@ -10,10 +10,10 @@
 
 <!-- 生成提示:begin -->
 一行一个「数据模型 → 数据资产」组合（同一模型的多个资产分多行）。模型与其所属业务域、聚合一一对应：一个聚合一个数据模型，业务域与聚合取自
-`docs/L2/domain/`。数据模型都是业务数据模型；技术数据不单独成模型、作为所属业务模型的技术资产列出，同一模型的多份资产可落在不同存储介质。
+`docs/L2/DOMAIN-MAP.md` 的业务域清单与各域目录下的 `DOMAIN.md`。数据模型都是业务数据模型；技术数据不单独成模型、作为所属业务模型的技术资产列出，同一模型的多份资产可落在不同存储介质。
 日志 / 备份 / 模型权重缓存等运行产物归部署文档，不入本文档。每个资产标注所属存储介质与类型（业务数据 /
 技术数据）；表与图覆盖同一批资产、不重不漏；
-各模型的数据资产、存储实体与数据流转明细见同目录 `{域}.md`。`{...}` 是待替换的元变量，不留在产物中。
+各模型的数据资产、存储实体与数据流转明细见各域目录下的 `DATA-MODEL.md`。`{...}` 是待替换的元变量，不留在产物中。
 <!-- 生成提示:end -->
 
 | 数据模型 | 业务域 | 聚合 | 数据资产 | 存储介质 | 类型 |
@@ -36,86 +36,56 @@
 # 4. 数据全景图
 
 <!-- 生成提示:begin -->
-D2
-容器图（elk）：顶层按存储介质分容器，自上而下按接近核心程度排列，容器数量按实际存储介质增删；容器内列数据项、列数按数据项数量与可读性设定，允许折成多行、不强行单行；数据项按业务数据 /
-技术数据用两种颜色区分，并附图例（4 等列 + 两侧透明占位块居中）。`{...}` 是待替换的元变量，不留在产物中。
+Mermaid 块图（`block-beta`）：顶层按存储介质分容器，自上而下按接近核心程度排列，容器数量按实际存储介质增删；每个介质块内部的 `columns`
+按数据项数量与可读性设定，允许折成多行、不强行单行；块标题用块内首行标题块（`<标题>:<列数>`）跨满该层。
+数据项按业务数据 / 技术数据用 `classDef` 两种颜色区分，并附图例：图例是独立的块（`block:legend`），首行是跨列标题块（`hl["图例"]:4`），下面一行 4 等列、两侧用 `space` 居中，图例项挂同样的 class。`{...}` 是待替换的元变量，不留在产物中。
 <!-- 生成提示:end -->
 
-```d2
-# 图名: 数据全景
-# 视角: 存储介质视角（自上而下按接近核心程度排列，容器内数据项用颜色区分业务 / 技术）
-# 用途: 说明数据分别存在哪些存储介质、各介质里有哪些数据
-# 反映的问题: 数据落在哪些存储、每类存储承载什么、业务数据与技术数据如何分布
-# 边界: 不展开表字段与键模式（见 docs/L2/data-model/ 各域文档的模型章）
-vars: { d2-config: { layout-engine: elk } }
+```mermaid
+%% 图名: 数据全景
+%% 视角: 存储介质视角（自上而下按接近核心程度排列，容器内数据项用颜色区分业务 / 技术）
+%% 用途: 说明数据分别存在哪些存储介质、各介质里有哪些数据
+%% 反映的问题: 数据落在哪些存储、每类存储承载什么、业务数据与技术数据如何分布
+%% 边界: 不展开表字段与键模式（见各域目录下 DATA-MODEL.md 的模型章）
 
-数据全景: {
-  grid-rows: 1
-  grid-columns: 1
-  grid-gap: 16
-  style.border-radius: 16
-
-  存储一: {
-    label: "① {存储介质}（{最贴核心的定位}）"
-    width: 1240
-    grid-columns: 5
-    grid-gap: 12
-    class: layer
-    a1: { label: "{数据项}"; width: 233; height: 56; class: biz }
-    a2: { label: "{数据项}"; width: 233; height: 56; class: biz }
-    a3: { label: "{数据项}"; width: 233; height: 56; class: biz }
-    a4: { label: "{数据项}"; width: 233; height: 56; class: biz }
-    a5: { label: "{数据项}"; width: 233; height: 56; class: biz }
-  }
-  存储二: {
-    label: "② {存储介质}（{定位}）"
-    width: 1240
-    grid-columns: 3
-    grid-gap: 12
-    class: layer
-    b1: { label: "{数据项}"; width: 397; height: 56; class: biz }
-    b2: { label: "{数据项}"; width: 397; height: 56; class: biz }
-    b3: { label: "{数据项}"; width: 397; height: 56; class: biz }
-  }
-  存储三: {
-    label: "③ {存储介质}（{定位}）"
-    width: 1240
-    grid-columns: 5
-    grid-gap: 12
-    class: layer
-    c1: { label: "{数据项}"; width: 233; height: 56; class: tech }
-    c2: { label: "{数据项}"; width: 233; height: 56; class: tech }
-    c3: { label: "{数据项}"; width: 233; height: 56; class: tech }
-    c4: { label: "{数据项}"; width: 233; height: 56; class: tech }
-    c5: { label: "{数据项}"; width: 233; height: 56; class: tech }
-  }
-  存储四: {
-    label: "④ {存储介质}（{最边缘的定位}）"
-    width: 1240
-    grid-columns: 3
-    grid-gap: 12
-    class: layer
-    d1: { label: "{数据项}"; width: 397; height: 56; class: tech }
-    d2: { label: "{数据项}"; width: 397; height: 56; class: tech }
-    d3: { label: "{数据项}"; width: 397; height: 56; class: tech }
-  }
-
-  图例: {
-    width: 1240
-    grid-columns: 4
-    grid-gap: 12
-    class: legend
-    pad1: { label: ""; width: 295; height: 48; style.fill: transparent; style.stroke: transparent; style.border-radius: 6 }
-    lb: { label: "业务数据"; width: 295; height: 48; class: biz }
-    lt: { label: "技术数据"; width: 295; height: 48; class: tech }
-    pad2: { label: ""; width: 295; height: 48; style.fill: transparent; style.stroke: transparent; style.border-radius: 6 }
-  }
-}
-
-classes: {
-  layer: { style: { border-radius: 12; fill: "#f8fafc"; stroke: "#334155"; font-color: "#0f172a"; stroke-width: 1 } }
-  legend: { style: { border-radius: 8; fill: "#ffffff"; stroke: "#cbd5e1"; font-color: "#334155"; stroke-dash: 3 } }
-  biz: { style: { border-radius: 6; fill: "#dbeafe"; stroke: "#2563eb"; font-color: "#1e3a8a"; stroke-width: 1 } }
-  tech: { style: { border-radius: 6; fill: "#ffedd5"; stroke: "#ea580c"; font-color: "#7c2d12"; stroke-width: 1 } }
-}
+block-beta
+  columns 1
+  block:storage1
+    columns 5
+    h1["① {存储介质}（{最贴核心的定位}）"]:5
+    a1["{数据项}"]
+    a2["{数据项}"]
+    a3["{数据项}"]
+  end
+  block:storage2
+    columns 3
+    h2["② {存储介质}（{定位}）"]:3
+    b1["{数据项}"]
+    b2["{数据项}"]
+  end
+  block:storage3
+    columns 5
+    h3["③ {存储介质}（{定位}）"]:5
+    c1["{数据项}"]
+    c2["{数据项}"]
+    c3["{数据项}"]
+  end
+  block:storage4
+    columns 3
+    h4["④ {存储介质}（{最边缘的定位}）"]:3
+    d1["{数据项}"]
+    d2["{数据项}"]
+  end
+  block:legend
+    columns 4
+    hl["图例"]:4
+    space
+    lb["业务数据"]
+    lt["技术数据"]
+    space
+  end
+  classDef biz fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+  classDef tech fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+  class a1,a2,a3,b1,b2,lb biz
+  class c1,c2,c3,d1,d2,lt tech
 ```

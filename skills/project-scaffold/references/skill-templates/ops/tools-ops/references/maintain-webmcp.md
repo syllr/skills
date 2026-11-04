@@ -3,14 +3,14 @@
 调 `webmcp` 触达 **前端页面**。核心是 **可用性绑定页面**：每个子工具只在 **它所属页面加载完成后**才真的能跑——先 `goto`
 到该页、等加载完成，再调。注册只解决两件事（ **防重名** / 让 agent 发现），不改变可用性。
 
-- 类文档 `docs/tools/tools/webmcp/webmcp.md` 只有两张随项目变的表：环境参数（host）、子工具（工具 ↔ 可用页面）。
+- 类文档 `tools/webmcp/webmcp.md` 只有两张随项目变的表：环境参数（host）、子工具（工具 ↔ 可用页面）。
 - 本工具（`tools/webmcp/webmcp.mjs`）是模板冻结件： **骨架 [assets/tool-webmcp.mjs](assets/tool-webmcp.mjs)（+
   共享 [assets/_util.mjs](assets/_util.mjs)）可整份复制**；首次落地一次，之后不随子工具变——子工具都在页面代码里。
 
 ## 读取
 
 - 工程页面代码里的 WebMCP 注册（每页一文件 + 注册层）与页面组件，盘点 **工具 ↔ 可用页面**（工具依赖的能力在哪个页面/组件活着）。
-- 现有 `docs/tools/tools/webmcp/`（若有）与该类 `webmcp.md`（环境参数 / 子工具可用页面）。
+- 现有 `tools/webmcp/`（若有）与该类 `webmcp.md`（环境参数 / 子工具可用页面）。
 
 ## 步骤
 

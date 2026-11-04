@@ -1,14 +1,14 @@
 # 调用：outbound 接口型工具
 
-调 `outbound` 工具调 **外部系统**。项目相关的只有一张表（环境参数），在 `docs/tools/tools/outbound/outbound.md`。
+调 `outbound` 工具调 **外部系统**。项目相关的只有一张表（环境参数），在 `tools/outbound/outbound.md`。
 
 - 用途：AI 调外部系统取数 / 联调。
 - 注意：写 / 计费 / 幂等敏感调用须先得到用户授权；参数一律不给默认值。
 
 ## 读取
 
-- 该类 `docs/tools/tools/outbound/outbound.md`——本项目只有环境参数表。
-- `docs/contracts/outbound/`（outbound-ops 维护；按每个应用对外的 client 维度、每应用一份：该应用调用的外部系统 → Client
+- 该类 `tools/outbound/outbound.md`——本项目只有环境参数表。
+- 该应用调用外部系统的 client 代码（按每个应用的 client 维度、每应用一份：该应用调用的外部系统 → Client
   与调用方式 → 接口 → client 代码位置映射）。
 - 单工具用法：`--help`。
 

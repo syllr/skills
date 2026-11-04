@@ -6,7 +6,7 @@
 ## 读取
 
 - `docs/contracts/inbound/`（按应用维度、每应用一份：接口 → 代码映射）。
-- 现有 `docs/tools/tools/inbound/`（若有）与该类 `inbound.md`。
+- 现有 `tools/inbound/`（若有）与该类 `inbound.md`。
 
 ## 步骤
 
@@ -14,7 +14,7 @@
 2. 落地 / 更新本工具（`tools/inbound/api.mjs`，骨架 [assets/tool-inbound.mjs](assets/tool-inbound.mjs)）：
    `--operation <operationId>` + `--path/--query/--header/--body/--form`
    传参；发请求前做 **fail-fast 契约校验**（输入键不在被测契约声明内即报错并列出可用键）；遵守统一契约。
-3. 登记 AGENTS：该类 `docs/tools/tools/inbound/inbound.md` 只登记 **环境参数表**
+3. 登记 AGENTS：该类 `tools/inbound/inbound.md` 只登记 **环境参数表**
    （其余固定内容在调用子文档 [call-inbound.md](call-inbound.md)）；同类多工具就复制该节，本类未落地就只写一行「本类未落地」。
 4. 验证：`--operation <id>` 直调通；非法键被 fail-fast 拒绝。
 

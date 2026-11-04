@@ -1,12 +1,12 @@
-# 工具集整体（`docs/tools/`）
+# 工具集整体（`tools/`）
 
-工具集是 `docs/tools/` 下的一个 **Node 项目**（`type: module`、Node ≥ 20）；所有工具都是 `.mjs`，经 `node tools/<类>/<工具>.mjs`
+工具集是 `tools/` 下的一个 **Node 项目**（`type: module`、Node ≥ 20）；所有工具都是 `.mjs`，经 `node tools/<类>/<工具>.mjs`
 跑。工具集整体由本 skill 落地与演进。
 
 ## 目录布局（固定 4 类）
 
 ```
-docs/tools/
+tools/
 ├── package.json            # scripts（每个工具一条）+ 依赖
 ├── package-lock.json
 ├── .gitignore              # 见下

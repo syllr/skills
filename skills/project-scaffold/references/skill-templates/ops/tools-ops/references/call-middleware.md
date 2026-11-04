@@ -1,14 +1,14 @@
 # 调用：数据 / 中间件直连型工具
 
 直连基础设施取数 / 查询（DB / Redis / Kafka / ES / 对象存储 / 向量库等）。项目相关的只有一张表（环境参数），在
-`docs/tools/tools/middleware/middleware.md`。
+`tools/middleware/middleware.md`。
 
 - 用途：直连基础设施取数 / 查询。
 - 注意：默认只读，写加 `--write` 且须先得到用户授权；参数一律不给默认值。
 
 ## 读取
 
-- 该类 `docs/tools/tools/middleware/middleware.md`——本项目只有环境参数表。
+- 该类 `tools/middleware/middleware.md`——本项目只有环境参数表。
 - `docs/deployment/`（连接参数取值）。
 - 单工具用法：`--help`。
 

@@ -24,55 +24,43 @@
 # 3. 业务域映射图
 
 <!-- 生成提示:begin -->
-D2 容器图；图的形态与编码（分层、层容器、图例等）按 c4-container-diagram skill，本文档不重复其规则；业务域只分两类、最多两层：
+Mermaid 块图（`block-beta`）：每层一个 `block`，层标题是该层的首行标题块（`<标题>:<列数>` 跨列），域是层内的普通块。
+业务域按 §2 的类型列分三层，依赖方向自上而下：
 
-- 垂直业务域层：本产品特有的业务，放上层；没有通用业务域时只画这一层、也不画层间箭头。
-- 通用业务域层：可复用通用方案的业务，放下层。
-  不画外部系统（外部依赖归架构文档）。层间只画层容器之间的一条箭头，标注依赖方向；域到域的依赖方向见「业务域依赖关系」表，图内不重复。
-  图的形态（脱敏示例，节点标签按项目实际域替换）：
+- 核心业务域层：产品差异化的来源，放最上层；没有核心域时不画这一层。
+- 支撑业务域层：核心域必需的配套能力，放中间；没有支撑域时不画这一层。
+- 通用业务域层：可复用通用方案的业务，放最下层；没有通用域时不画这一层。
 
-```d2
-# 图名: 业务域映射图
-# 视角: 分层视图（垂直业务域 / 通用业务域）
-# 用途: 表达业务域分成哪几类、它们之间怎么依赖
-# 反映的问题: 哪些域是本产品特有的垂直业务、哪些是可复用通用方案的通用业务
-# 边界: 不画外部系统（归架构文档）；域到域的依赖方向见「业务域依赖关系」表，图内不重复
+层间不画箭头：分层顺序本身就表示上层依赖下层，域到域的具体依赖方向见「业务域依赖关系」表，图内不重复。不画外部系统（外部依赖归架构文档）。
+每层用 `columns 4` 排布、块按行铺满，最后一行不满就留空；`columns` 也可按该层域个数取别的值，但要保证同一层内等宽。
+图的形态（脱敏示例，节点标签按项目实际域替换）：
 
-vars: {
-  d2-config: {
-    layout-engine: elk
-  }
-}
+```mermaid
+%% 图名: 业务域映射图
+%% 视角: 分层视图（核心 / 支撑 / 通用）
+%% 用途: 表达业务域分成哪几类、它们之间怎么依赖
+%% 反映的问题: 哪些域是产品差异化的核心、哪些是核心必需的配套、哪些是可复用的通用方案
+%% 边界: 不画外部系统（归架构文档）；域到域的依赖方向见「业务域依赖关系」表，图内不重复
 
-业务域映射: {
-  grid-rows: 1
-  grid-columns: 1
-  grid-gap: 24
-  style.font-color: "#1e293b"
-  style.border-radius: 16
-
-  垂直业务域: {
-    label: "垂直业务域（本产品特有的业务）"
-    width: 1000; grid-columns: 3; grid-gap: 12; style.fill: "#ede9fe"; style.font-color: "#1e293b"; style.stroke: "#7c3aed"; style.border-radius: 12
-    d1: { label: "<域一>\n（<职责>）"; width: 317; height: 60; class: module }
-    d2: { label: "<域二>\n（<职责>）"; width: 317; height: 60; class: module }
-    d3: { label: "<域三>\n（<职责>）"; width: 317; height: 60; class: module }
-  }
-
-  通用业务域: {
-    label: "通用业务域（可复用通用方案，没有时不画这一层）"
-    width: 1000; grid-columns: 3; grid-gap: 12; style.fill: "#dcfce7"; style.font-color: "#1e293b"; style.stroke: "#16a34a"; style.border-radius: 12
-    d4: { label: "<域四>\n（<职责>）"; width: 317; height: 60; class: module }
-    d5: { label: "<域五>\n（<职责>）"; width: 317; height: 60; class: module }
-    d6: { label: "<域六>\n（<职责>）"; width: 317; height: 60; class: module }
-  }
-}
-
-业务域映射.垂直业务域 -> 业务域映射.通用业务域: 依赖 { style.stroke: "#7c3aed" }
-
-classes: {
-  module: { style: { border-radius: 6; fill: "#ffffff"; stroke: "#1e40af"; font-color: "#1e293b"; stroke-width: 1 } }
-}
+block-beta
+  columns 1
+  block:core
+    columns 4
+    hc["核心业务域（产品差异化的来源）"]:4
+    c1["<域一><br/>（<职责>）"]
+    c2["<域二><br/>（<职责>）"]
+  end
+  block:sup
+    columns 4
+    hs["支撑业务域（核心域必需的配套能力）"]:4
+    s1["<域三><br/>（<职责>）"]
+    s2["<域四><br/>（<职责>）"]
+  end
+  block:gen
+    columns 1
+    hg["通用业务域（可复用通用方案）"]:1
+    g1["<域五><br/>（<职责>）"]
+  end
 ```
 
 <!-- 生成提示:end -->

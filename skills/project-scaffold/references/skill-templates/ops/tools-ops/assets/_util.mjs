@@ -1,6 +1,6 @@
 // 共享 helpers：JSON 输出 / 参数解析 / --help（退出码由各工具自行定义——各类的码不同、从 0 连续，见 call-*.md）
-// 所有 tools 的输出契约：stdout 只输出一行 JSON，退出码表达结果类型（见 docs/tools/tools/<类>/<类>.md）。
-// 环境由调用方按 docs/tools/tools/<类>/<类>.md 的「环境参数」表选定，把该行连接参数经命令行传入——工具不读配置文件。
+// 所有 tools 的输出契约：stdout 只输出一行 JSON，退出码表达结果类型（见 tools/<类>/<类>.md）。
+// 环境由调用方按 tools/<类>/<类>.md 的「环境参数」表选定，把该行连接参数经命令行传入——工具不读配置文件。
 
 // stdout 输出一行 JSON 后退出
 export function done(code, payload) {

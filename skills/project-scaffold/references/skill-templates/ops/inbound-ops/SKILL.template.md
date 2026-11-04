@@ -1,17 +1,16 @@
 ---
 name: inbound-ops
-description: L3 Inbound 契约域唯一入口——为每个应用生成 / 维护对外接口文档 docs/contracts/inbound/<应用>.md，本质是「接口 → 代码」的映射（按应用、按 API 类型 / 框架分章写解析方式，按业务域分小节列接口与代码位置），字段与解析细节现读代码。触发词：写接口文档、生成接口文档、更新接口文档、接口契约文档、对外接口说明、Inbound 接口、接口变更、接口漂移、接口映射、AI 读代码写接口。
+description: Inbound 契约域唯一入口——为每个应用生成 / 维护对外接口文档 docs/contracts/inbound/<应用>.md，本质是「接口 → 代码」的映射（按应用、按 API 类型 / 框架分章写解析方式，按业务域分小节列接口与代码位置），字段与解析细节现读代码。触发词：写接口文档、生成接口文档、更新接口文档、接口契约文档、对外接口说明、Inbound 接口、接口变更、接口漂移、接口映射、AI 读代码写接口。
 ---
 
-# inbound-ops — L3 Inbound 契约域
+# inbound-ops — Inbound 契约域
 
-本 skill 是 L3 Inbound 契约域唯一入口：对外接口契约按应用逐个应用写成 `docs/contracts/inbound/<应用>.md`，本质是「接口 →
+本 skill 是 Inbound 契约域唯一入口：对外接口契约按应用逐个应用写成 `docs/contracts/inbound/<应用>.md`，本质是「接口 →
 代码」的映射——只登记接口与代码位置，字段 / 校验 / 错误码等细节现读代码。
 
 - 负责 `docs/contracts/inbound/`（每应用一份）的生成与维护。
 - 目标文档结构、各节内容约定与写作规范以 [assets/INBOUND-APP.template.md](assets/INBOUND-APP.template.md) 为准，本 skill
   不另行维护章节骨架或逐节规则；生成或更新前必须先读取该文件，并严格沿用其中的章节编号、标题层级、结构和生成提示。
-- Outbound 半边（外部集成）归 `outbound-ops` skill。
 
 ## 读取
 
@@ -36,7 +35,6 @@ description: L3 Inbound 契约域唯一入口——为每个应用生成 / 维�
 
 - 应用清单与边界变化时，联动 `docs-architecture`；业务域清单、领域 Action、业务能力变化时，联动 `docs-domain`、
   `docs-business`。
-- Outbound 半边（`docs/contracts/outbound/`）归 `outbound-ops` skill。
 
 ## 完成判定
 

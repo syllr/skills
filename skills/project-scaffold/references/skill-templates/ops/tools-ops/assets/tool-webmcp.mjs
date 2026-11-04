@@ -3,7 +3,7 @@
 //
 // 定位：playwright-core 驱动**本机真实 Chrome**（channel:'chrome'），在页面上下文经 WebMCP（document.modelContext）
 // 枚举 / 执行**页面代码预制的子工具**。本工具不内置任何子工具或流程——子工具定义在工程页面代码里（见
-// docs/tools/tools/webmcp/webmcp.md 的「子工具」），本工具只做「连页面 → --list 枚举 → --seq 按 {name,args} 通用调用」。
+// tools/webmcp/webmcp.md 的「子工具」），本工具只做「连页面 → --list 枚举 → --seq 按 {name,args} 通用调用」。
 //
 // 已实证的 WebMCP 行为（本机 Chrome 153；勿按官方文档猜）：
 //   1. 入口是 document.modelContext（navigator.modelContext 可能 undefined，保留 ?? 回退）
@@ -49,7 +49,7 @@ const USAGE = `用法：
                       /voice-chat?instanceId=\${1.instanceId}；{goto} 按 URL 组件编码，args 按原值）
 
 参数（一律不给默认值，缺任一必填项即报错，退出码 2）：
-  --host <base>       该环境前端的 host（base URL，必填；取值见 docs/tools/tools/webmcp/webmcp.md 的 webmcp 环境参数表）
+  --host <base>       该环境前端的 host（base URL，必填；取值见 tools/webmcp/webmcp.md 的 webmcp 环境参数表）
   --timeout <ms>      单步执行超时（必填）
   --path <路径>       起始页面路径（须以 / 开头；默认 base 根路径）
   --headed            有头模式（默认无头；音频链路可视化 + 避免无头下音频节流）
@@ -67,7 +67,7 @@ const args = parseArgs(process.argv.slice(2))
 if (typeof args.host !== 'string' || !args.host) {
     done(EXIT.USAGE, {
         ok: false,
-        error: '缺少 --host <base>（不给默认值）；取值见 docs/tools/tools/webmcp/webmcp.md 的 webmcp 环境参数表'
+        error: '缺少 --host <base>（不给默认值）；取值见 tools/webmcp/webmcp.md 的 webmcp 环境参数表'
     })
 }
 if (args.timeout === undefined) done(EXIT.USAGE, {ok: false, error: '缺少 --timeout <ms>（不给默认值）'})
@@ -121,7 +121,7 @@ let chromium
 try {
     ;({chromium} = require('playwright-core'))
 } catch {
-    done(EXIT.CONFIG, {ok: false, error: 'playwright-core 未安装（cd docs/tools && npm install）'})
+    done(EXIT.CONFIG, {ok: false, error: 'playwright-core 未安装（cd tools && npm install）'})
 }
 
 // 启动参数：WebMCP feature + 无手势音频 + SecureContext 放宽

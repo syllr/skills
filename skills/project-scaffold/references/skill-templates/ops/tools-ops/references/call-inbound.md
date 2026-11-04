@@ -1,13 +1,13 @@
 # 调用：inbound 接口型工具（api）
 
-调 `inbound` 工具直调 **本应用对外接口**。项目相关的只有一张表（环境参数），在 `docs/tools/tools/inbound/inbound.md`。
+调 `inbound` 工具直调 **本应用对外接口**。项目相关的只有一张表（环境参数），在 `tools/inbound/inbound.md`。
 
 - 用途：AI 直调本应用 inbound API 取数 / 落库验证。
 - 注意：写 / 变更类调用须先得到用户授权；参数一律不给默认值，缺任一必填项即报错（退出码 1）。
 
 ## 读取
 
-- 该类 `docs/tools/tools/inbound/inbound.md`——本项目只有环境参数表。
+- 该类 `tools/inbound/inbound.md`——本项目只有环境参数表。
 - `docs/contracts/inbound/`（inbound-ops 维护；按应用维度、每应用一份：应用 → 接口 → 代码位置映射）。
 - 单工具用法：`--help`。
 

@@ -23,7 +23,7 @@ metadata:
 维护：新建单篇先置待查漂移，做完漂移检查后——无漂移直接置规划中，有漂移置待清漂移并登记清单、待清单解决后置规划中；方案定稿置待执行，用户下达执行指令后置执行中，改动落地并经
 DoD 验证通过后置待同步，文档同步完成后置已实行；删除前状态可随实际进展自由流转，到达已实行即删除本篇。待执行即可执行——用户说执行时，读取该单篇，按其改动方案与验收清单执行。
 
-影响产物覆盖链内三层（L1 / L2 / L3）与链外产物域（契约 / 部署 / 测试 / 工具 / 专项），按本次改动实际触及的产物多选。
+影响产物覆盖链内两层（L1 / L2）与链外产物域（契约 / 部署 / 测试 / 工具 / 专项），按本次改动实际触及的产物多选。
 
 ## 读取
 
@@ -40,8 +40,7 @@ DoD 验证通过后置待同步，文档同步完成后置已实行；删除前�
 
 1. 先读 [assets/TEMPLATE.md](assets/TEMPLATE.md)，再扫描 `docs/changes/` 及其所在目录，按文件命名定位既有 change
    或判断是否有同定位旧产物。
-2. 生成 change 前先调 `docs-draft` 做漂移检查，本 skill 只划定范围：改动落在某个业务域时范围是该域，改动偏技术或基础设施（DB、整条链路等）时从
-   `docs/L3/STRUCTURE.md` 入手、波及全部业务域；有漂移即形成卡点，调 `docs-draft` 落一份漂移清单
+2. 生成 change 前先调 `docs-draft` 做漂移检查，本 skill 只划定范围：改动落在某个业务域时范围是该域，改动偏技术或基础设施（DB、整条链路等）时波及全部业务域；有漂移即形成卡点，调 `docs-draft` 落一份漂移清单
    `docs/drift/{change名}-draft.md`（一篇 change 只对应一份，命名为
    `{change名}-draft`），在 frontmatter 的 `漂移` 字段登记该路径，单篇停在待清漂移，待清单解决后才进入规划。
 3. 无既有 change：做同主题检测后按模板的文件命名规则新建 change 单篇，初始置待查漂移；随后按第 2 步的漂移检查结果置待清漂移或规划中。
@@ -58,14 +57,14 @@ DoD 验证通过后置待同步，文档同步完成后置已实行；删除前�
 
 - 目标层文档由对应 skill 维护：L1 业务流程 `docs-business`；L2 架构 `docs-architecture`、数据建模
   `docs-data-model`、领域 `docs-domain`；链外契约接口 `inbound-ops`、集成
-  `outbound-ops`、部署 `deploy-ops`；L3 目录结构 `docs-structure`；各子项目 AGENTS.md 归 `code-guide`。
-- 变更的 DoD 验证由 AI 自持（根 AGENTS.md §2.7，standalone 下经工具跑）；工具访问经 `tools-ops` skill；用例卡的增删改经
-  `test-ops` skill、是 DoD 通过后另起的独立流程。
-- 漂移检查、记录与收口修复归 `docs-draft`：本 skill 只划定检查范围（改动的业务域，或偏技术改动从 L3 起的全链路）并在
+  部署 `deploy-ops`；各子项目 AGENTS.md 归 `ddd-guide`。
+- 变更的 DoD 验证由 AI 自持（根 AGENTS.md §3.7，standalone 下经工具跑）；工具访问经 `tools-ops` skill；用例的增删改与执行经
+  `ui-case-manager` / `ui-case-run`，是 DoD 通过后另起的独立流程。
+- 漂移检查、记录与收口修复归 `docs-draft`：本 skill 只划定检查范围（改动的业务域，或偏技术改动波及的全链路）并在
   frontmatter
   登记清单路径（`docs/drift/{change名}-draft.md`）；清单不存在或清单级状态为 `已清理` 即视为漂移已清，据此放行；文档体系生成与初始化归
   `align-docs`。
-- 沉淀按 L1 → L2 → L3 顺序进行；生成下层前先读上层产物，跨文档只做相对 Markdown 链接或自然引用。
+- 沉淀按 L1 → L2 顺序进行；生成下层前先读上层产物，跨文档只做相对 Markdown 链接或自然引用。
 
 ## 完成判定
 

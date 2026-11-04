@@ -22,66 +22,44 @@
 ## 应用划分（Application）
 
 <!-- 生成提示:begin -->
-D2 容器图（按 c4-container-diagram skill）。分区 = 应用 / 运行支撑 / 外部系统，三类各守自己的判据：
+Mermaid 块图（`block-beta`）。分区 = 应用 / 运行支撑 / 外部系统，三类各守自己的判据：
 
 - 应用：承载业务逻辑、可独立运行的应用（前端、后端服务等）。
 - 运行支撑：系统内自行运维的运行时资源（Web 服务器、数据库、缓存、磁盘等），不承载业务逻辑。
 - 外部系统：边界外、由他人提供的服务，本系统只调用不运维。
-  每个节点标注职责，三类各占一层、用分层色区分。D2 图保留图名、视角、用途和边界注释。
-  图的形态（脱敏示例，节点标签按项目实际替换）：
 
-```d2
-# 图名: 应用划分（C4 Container）
-# 视角: 逻辑视图（应用 / 运行支撑 / 外部系统）
-# 用途: 表达系统由哪些应用组成、应用依赖哪些运行支撑、边界外依赖什么
-# 反映的问题: 应用如何划分、应用运行需要哪些资源、与外部系统如何交互
-# 边界: 不画模块内部类与接口调用；技术选型见应用章，部署归部署文档
+三层自上而下堆叠，层标题是层内首行跨列标题块（`<标题>:<列数>`）；每个节点标注职责（`<br/>` 断行）。层间不画箭头：分层顺序即依赖关系，调用关系见正文与接口契约。图保留图名、视角、用途和边界注释。
+图的形态（脱敏示例，节点标签按项目实际替换）：
 
-vars: {
-  d2-config: {
-    layout-engine: elk
-  }
-}
+```mermaid
+%% 图名: 应用划分（C4 Container）
+%% 视角: 逻辑视图（应用 / 运行支撑 / 外部系统）
+%% 用途: 表达系统由哪些应用组成、应用依赖哪些运行支撑、边界外依赖什么
+%% 反映的问题: 应用如何划分、应用运行需要哪些资源、与外部系统如何交互
+%% 边界: 不画模块内部类与接口调用；技术选型见应用章，部署归部署文档
 
-应用划分: {
-  grid-rows: 1
-  grid-columns: 1
-  grid-gap: 24
-  style.font-color: "#1e293b"
-  style.border-radius: 16
-
-
-  应用层: {
-    label: "应用层 [Application] — 承载业务逻辑、可独立运行"
-    width: 1000; grid-columns: 3; grid-gap: 12; style.fill: "#ede9fe"; style.font-color: "#1e293b"; style.stroke: "#7c3aed"; style.border-radius: 12
-    a1: { label: "<应用一>\n（<职责>）"; width: 317; height: 60; class: module }
-    a2: { label: "<应用二>\n（<职责>）"; width: 317; height: 60; class: module }
-    a3: { label: "<应用三>\n（<职责>）"; width: 317; height: 60; class: module }
-  }
-
-  运行支撑层: {
-    label: "运行支撑层 — 系统内自行运维的运行时资源"
-    width: 1000; grid-columns: 3; grid-gap: 12; style.fill: "#cffafe"; style.font-color: "#1e293b"; style.stroke: "#06b6d4"; style.border-radius: 12
-    r1: { label: "<支撑一>\n（Web 服务器 / 反向代理）"; width: 317; height: 60; class: module }
-    r2: { label: "<支撑二>\n（关系型数据库）"; width: 317; height: 60; class: module }
-    r3: { label: "<支撑三>\n（缓存 / 本地磁盘）"; width: 317; height: 60; class: module }
-  }
-
-  外部系统层: {
-    label: "外部系统层 — 边界外，第三方提供"
-    width: 1000; grid-columns: 3; grid-gap: 12; style.fill: "#e2e8f0"; style.font-color: "#1e293b"; style.stroke: "#64748b"; style.border-radius: 12
-    e1: { label: "<外部系统一>\n（<用途>）"; width: 317; height: 60; class: module }
-    e2: { label: "<外部系统二>\n（<用途>）"; width: 317; height: 60; class: module }
-    e3: { label: "<外部系统三>\n（<用途>）"; width: 317; height: 60; class: module }
-  }
-}
-
-应用划分.应用层 -> 应用划分.运行支撑层: 依赖 { style.stroke: "#06b6d4" }
-应用划分.应用层 -> 应用划分.外部系统层: 调用 { style.stroke: "#64748b" }
-
-classes: {
-  module: { style: { border-radius: 6; fill: "#ffffff"; stroke: "#1e40af"; font-color: "#1e293b"; stroke-width: 1 } }
-}
+block-beta
+  columns 1
+  block:app
+    columns 3
+    ha["应用层 [Application] — 承载业务逻辑、可独立运行"]:3
+    a1["<应用一><br/>（<职责>）"]
+    a2["<应用二><br/>（<职责>）"]
+    a3["<应用三><br/>（<职责>）"]
+  end
+  block:run
+    columns 4
+    hr["运行支撑层 — 系统内自行运维的运行时资源"]:4
+    r1["<支撑一><br/>（Web 服务器 / 反向代理）"]
+    r2["<支撑二><br/>（关系型数据库）"]
+    r3["<支撑三><br/>（缓存 / 本地磁盘）"]
+  end
+  block:ext
+    columns 3
+    he["外部系统层 — 边界外，第三方提供"]:3
+    e1["<外部系统一><br/>（<用途>）"]
+    e2["<外部系统二><br/>（<用途>）"]
+  end
 ```
 
 <!-- 生成提示:end -->
@@ -89,55 +67,29 @@ classes: {
 ## 技术分层
 
 <!-- 生成提示:begin -->
-D2 容器图（按 c4-container-diagram skill）。左主体 = 展现 / 接入 / 服务 / 数据四层技术组件，右侧 = 外部系统，图例说明左右两区；容器节点
-label 用「技术栈 + 职责」两段式；层间只画展现 → 接入 → 服务 → 数据三根调用线，外部系统不画连线。本图只画技术组件，不含功能模块与业务能力清单。D2
-图保留图名、视角、用途和边界注释。
+Mermaid 块图（`block-beta`）。主体是展现 / 接入 / 服务 / 数据四层技术组件，自上而下按调用顺序排列；外部系统另起一块（`block:ext`），块内首行是跨列标题块（`hx["外部系统"]:2`），标题下面横向排开各外部系统。层间不画箭头，顺序即调用方向。
+容器节点 label 用「技术栈 + 职责」两段式，过长时用 `<br/>` 断行（同一行内所有层等高，行高由最长的一层决定，太长会让其余层出现大片留白）。本图只画技术组件，不含功能模块与业务能力清单。图保留图名、视角、用途和边界注释。
 图的形态（脱敏示例，节点标签按项目实际替换）：
 
-```d2
-# 图名: 技术分层
-# 视角: 逻辑视图（展现 / 接入 / 服务 / 数据 + 外部系统）
-# 用途: 表达技术组件分成哪几层、层间如何调用、边界外依赖什么
-# 反映的问题: 技术栈如何分层、每层承担什么、与外部系统如何交互
-# 边界: 不画功能模块与业务能力；应用划分见「应用划分」，部署归部署文档
+```mermaid
+%% 图名: 技术分层
+%% 视角: 逻辑视图（展现 / 接入 / 服务 / 数据 + 外部系统）
+%% 用途: 表达技术组件分成哪几层、层间如何调用、边界外依赖什么
+%% 反映的问题: 技术栈如何分层、每层承担什么、与外部系统如何交互
+%% 边界: 不画功能模块与业务能力；应用划分见「应用划分」，部署归部署文档
 
-vars: {
-  d2-config: {
-    layout-engine: elk
-  }
-}
-
-技术分层: {
-  grid-rows: 1
-  grid-columns: 2
-  grid-gap: 24
-  style.font-color: "#1e293b"
-  style.border-radius: 16
-
-  技术主体: {
-    label: "技术主体"
-    width: 1000; grid-rows: 4; grid-gap: 12; style.fill: "#f1f5f9"; style.stroke: "#475569"; style.border-radius: 12
-    展现层: { label: "展现层 — <技术栈>"; width: 960; height: 52; class: module }
-    接入层: { label: "接入层 — <技术栈>"; width: 960; height: 52; class: module }
-    服务层: { label: "服务层 — <技术栈>"; width: 960; height: 52; class: module }
-    数据层: { label: "数据层 — <技术栈>"; width: 960; height: 52; class: module }
-  }
-
-  外部系统: {
-    label: "外部系统"
-    width: 220; grid-rows: 3; grid-gap: 12; style.fill: "#e2e8f0"; style.stroke: "#64748b"; style.border-radius: 12
-    e1: { label: "<外部系统一>"; width: 180; height: 52; class: module }
-    e2: { label: "<外部系统二>"; width: 180; height: 52; class: module }
-  }
-}
-
-技术分层.技术主体.展现层 -> 技术分层.技术主体.接入层: 调用 { style.stroke: "#7c3aed" }
-技术分层.技术主体.接入层 -> 技术分层.技术主体.服务层: 调用 { style.stroke: "#7c3aed" }
-技术分层.技术主体.服务层 -> 技术分层.技术主体.数据层: 调用 { style.stroke: "#7c3aed" }
-
-classes: {
-  module: { style: { border-radius: 6; fill: "#ffffff"; stroke: "#1e40af"; font-color: "#1e293b"; stroke-width: 1 } }
-}
+block-beta
+  columns 1
+  l1["展现层 — <技术栈>"]
+  l2["接入层 — <技术栈>"]
+  l3["服务层 — <技术栈>"]
+  l4["数据层 — <技术栈>"]
+  block:ext
+    columns 2
+    hx["外部系统"]:2
+    e1["<外部系统一>"]
+    e2["<外部系统二>"]
+  end
 ```
 
 <!-- 生成提示:end -->
@@ -177,7 +129,7 @@ classes: {
 
 - 模块：应用内模块名。
 - 归属应用：该模块属于哪个应用（取自应用划分）。
-- 对应业务域：该模块承载哪个业务域（取自 docs/L2/domain/ 的业务域清单）；纯粹的通用或基础设施模块填「通用」。
+- 对应业务域：该模块承载哪个业务域（取自 docs/L2/DOMAIN-MAP.md 的业务域清单）；纯粹的通用或基础设施模块填「通用」。
 
 <!-- 生成提示:end -->
 

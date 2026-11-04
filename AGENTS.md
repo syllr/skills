@@ -6,7 +6,6 @@
 
 ```text
 skills/
-├── c4-container-diagram/       # D2/C4 容器图
 ├── gitee-comments/             # Gitee 评审评论
 ├── project-scaffold/           # 项目脚手架（项目宪法 + 三类 Skill 模板）
 ├── score-prompt/               # Prompt/文档评分
@@ -15,20 +14,18 @@ skills/
 
 `skills/project-scaffold/references/skill-templates/` 是安装目标模板，全部不是本仓库的活动 Skill，按产物形态分三类，目录布局与分类一一对应（
 `docs-*`
-在 `docs/`、`-ops` 在 `ops/`、`align-docs` 与 `code-guide` 在 `project/`）：
+在 `docs/`、`-ops` 在 `ops/`、`align-docs` 与 `ddd-guide` 在 `project/`）：
 
-- A 类 · 纯文档（8，前缀 `docs-`）：产物只有面向人读的说明书，无资产、无状态机、无门禁。其中 5 个是链内层次文档（分属 L1 / L2 /
-  L3），3 个链外：2 个过程态（`docs/changes/` 变更单篇、`docs/drift/` 漂移清单），1 个无资产独立域（`docs/topics/` 专项）：
-  `docs-business` / `docs-architecture` / `docs-data-model` /
-  `docs-domain` / `docs-structure` / `docs-changes` /
-  `docs-draft` / `docs-topics`；
+- A 类 · 纯文档（7，前缀 `docs-`）：产物只有面向人读的说明书，无资产、无状态机、无门禁。其中 4 个是链内层次文档（分属 L1 / L2），
+  3 个链外：2 个过程态（`docs/changes/` 变更单篇、`docs/drift/` 漂移清单），1 个无资产独立域（`docs/topics/` 专项）：
+  `docs-business` / `docs-architecture` / `docs-data-model` / `docs-domain` / `docs-changes` / `docs-draft` / `docs-topics`；
 - B 类 · 文档 + 资产（5，后缀 `-ops`）：一个能力域一个 skill，同时管辖说明书、资产与该域的执行动作；全部链外。`inbound-ops` /
-  `outbound-ops` / `deploy-ops` / `test-ops` / `tools-ops`；
+  `deploy-ops` / `tools-ops` / `ui-case-manager` / `ui-case-run`；
 - C · 项目级（2）：面向整个项目、不按链内层次划分。`align-docs`（跨文档编排：只调度 A / B 类，不生产任何文档正文或资产，连过程态清单也交
-  `docs-draft` 落盘）与 `code-guide`（给各子项目目录写 `AGENTS.md`）。
+  `docs-draft` 落盘）与 `ddd-guide`（给各子项目目录写 `AGENTS.md`）。
 
 旧的 `skills/doc-arch-rules/` 与其 `meta.json` 已退休，不要恢复或重新引用它们。过程态产物一律落在 `docs/` 内：变更在
-`docs/changes/`、漂移清单在 `docs/drift/`、DoD 草稿在 `docs/test/do-drafts/`；project-scaffold 不再做旧布局迁移检测。
+`docs/changes/`、漂移清单在 `docs/drift/`；project-scaffold 不再做旧布局迁移检测。
 
 ## 当前初始化入口
 
@@ -96,8 +93,8 @@ skills/
 
 ### 入口分诊式 Skill 的章节组织
 
-入口先分诊的 Skill（一进来就按触发分流到不同分支，如 `deploy-ops` 的部署 / 资产分诊、`test-ops` 的执行用例 /
-用例生成与更新分诊、`tools-ops` 的维护 / 调用分诊）统一按下面组织章节：
+入口先分诊的 Skill（一进来就按触发分流到不同分支，如 `deploy-ops` 的部署 / 资产分诊、`ui-case-manager` 的用例增删改查分诊、`ui-case-run` 的执行分诊、
+`tools-ops` 的维护 / 调用分诊）统一按下面组织章节：
 
 - 标题下一句话说明它是该域唯一入口、一进来先看分诊，紧接着就是「分诊」表（列 `分诊 / 触发 / 进入`
   ）；分诊必须在文档前部，不能藏在中后段（如「执行」节里）。

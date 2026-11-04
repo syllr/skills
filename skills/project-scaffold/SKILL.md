@@ -3,7 +3,7 @@ name: project-scaffold
 description: >
   项目文档体系引导器（引导器 skill）——把本仓库持有的两类模板资产安装到目标项目的固定路径：
   ① 项目宪法（references/agents-templates/AGENTS.md，并入项目根 AGENTS.md 的受管区块）；
-  ② 全部 Skill（references/skill-templates/**，复制到项目级 .opencode/skills/：A 类纯文档 docs-* 8 个 + B 类文档资产 *-ops 5 个 + C 类项目级 align-docs / code-guide 2 个）。
+  ② 全部 Skill（references/skill-templates/**，复制到项目级 .opencode/skills/：A 类纯文档 docs-* 7 个 + B 类文档资产 *-ops 5 个 + C 类项目级 align-docs / ddd-guide 2 个）。
   执行方式为 AI 读取项目现状与文件写入，无安装脚本、无命令行参数：AGENTS.md 由 AI 读入现有文件后把模板正文作为文件开头章节并入受管区块（无区块时插到开头，现有章节整体顺延在后），skill 目录由 AI 整目录复制覆盖（归本 skill 所有、可重入）。
   本 skill 只安装项目宪法与 Skill 资产，不生成业务文档（docs/** 正文），不负责文档-代码对齐/文档初始化/目录同步（归 `align-docs` skill）；漂移由 `docs-changes` 与 `align-docs` 发起、`docs-draft` 记录与修复。仅用户手动调用时触发，不自动触发。
 ---
@@ -48,7 +48,7 @@ description: >
 落位到目标项目根的 `.opencode/skills/<name>/`（项目级路径，不写全局目录）；`SKILL.template.md` → `SKILL.md`，其余条目 （
 `references/`、`assets/`）保持相对目录结构原样复制。
 
-### A 类 · 纯文档（`docs-*`，共 8 个）
+### A 类 · 纯文档（`docs-*`，共 7 个）
 
 产物只有面向人读的说明书，没有资产、状态机与门禁。每个目录含两份资产：`SKILL.template.md`（统一章节骨架：定位与管辖文档 /
 读取 / 生成与更新 / 联动 / 完成判定 / 边界；编排器与 ops 在此骨架上追加自身特有段，如分诊 / 执行 / 产物基线）与
@@ -62,11 +62,10 @@ SKILL，写入产物时连同这对标记删除。
 
 | Skill                                                                                    | 管辖文档                |
 |------------------------------------------------------------------------------------------|-------------------------|
-| [docs-business](references/skill-templates/docs/docs-business/SKILL.template.md)         | docs/L1/BUSINESS.md     |
+| [docs-business](references/skill-templates/docs/docs-business/SKILL.template.md)         | docs/L1/BUSINESS.md、docs/L1/roles/ |
 | [docs-architecture](references/skill-templates/docs/docs-architecture/SKILL.template.md) | docs/L2/ARCHITECTURE.md |
-| [docs-data-model](references/skill-templates/docs/docs-data-model/SKILL.template.md)     | docs/L2/data-model/     |
-| [docs-domain](references/skill-templates/docs/docs-domain/SKILL.template.md)             | docs/L2/domain/         |
-| [docs-structure](references/skill-templates/docs/docs-structure/SKILL.template.md)       | docs/L3/STRUCTURE.md    |
+| [docs-data-model](references/skill-templates/docs/docs-data-model/SKILL.template.md)     | docs/L2/ 各域目录的 DATA-MODEL.md |
+| [docs-domain](references/skill-templates/docs/docs-domain/SKILL.template.md)             | docs/L2/ 各域目录的 DOMAIN.md 与两篇 MAP |
 | [docs-changes](references/skill-templates/docs/docs-changes/SKILL.template.md)           | docs/changes/           |
 | [docs-draft](references/skill-templates/docs/docs-draft/SKILL.template.md)               | docs/drift/             |
 | [docs-topics](references/skill-templates/docs/docs-topics/SKILL.template.md)             | docs/topics/            |
@@ -77,11 +76,11 @@ SKILL，写入产物时连同这对标记删除。
 
 | Skill 模板                                                                    | 能力域               | 说明书                              | 资产                                | 形态                                    |
 |-------------------------------------------------------------------------------|----------------------|-------------------------------------|-------------------------------------|-----------------------------------------|
-| [inbound-ops](references/skill-templates/ops/inbound-ops/SKILL.template.md)   | L3 Inbound 契约      | docs/contracts/inbound/             | —                                   | 多文件（SKILL + assets/）               |
-| [outbound-ops](references/skill-templates/ops/outbound-ops/SKILL.template.md) | L3 Outbound 外部集成 | docs/contracts/outbound/            | —                                   | 多文件（SKILL + assets/）               |
-| [deploy-ops](references/skill-templates/ops/deploy-ops/SKILL.template.md)     | L3 部署              | docs/deployment/DEPLOYMENT.md       | docs/deployment/                    | 多文件（SKILL + references/ + assets/） |
-| [test-ops](references/skill-templates/ops/test-ops/SKILL.template.md)         | 测试                 | docs/test/test-cases/（正式用例卡） | docs/test/test-records/（执行台账） | 多文件（SKILL + references/ + assets/） |
-| [tools-ops](references/skill-templates/ops/tools-ops/SKILL.template.md)       | 系统访问通道         | docs/tools/tools/<类>/<类>.md       | docs/tools/（Node CLI）             | 多文件（SKILL + references/ + assets/） |
+| [inbound-ops](references/skill-templates/ops/inbound-ops/SKILL.template.md)     | Inbound 契约         | docs/contracts/inbound/             | —                                   | 多文件（SKILL + assets/）               |
+| [deploy-ops](references/skill-templates/ops/deploy-ops/SKILL.template.md)       | 部署                 | docs/deployment/<env>/DEPLOYMENT.md | docs/deployment/                    | 多文件（SKILL + references/ + assets/） |
+| [tools-ops](references/skill-templates/ops/tools-ops/SKILL.template.md)         | 系统访问通道         | tools/<类>/<类>.md                  | tools/（Node CLI）                  | 多文件（SKILL + references/ + assets/） |
+| [ui-case-manager](references/skill-templates/ops/ui-case-manager/SKILL.template.md) | UI 用例管控       | test/src/manager/（人读卡 + 用例）  | test/（用例工程：编译器 / 原子能力 / 锚点登记） | 单文件（SKILL）                      |
+| [ui-case-run](references/skill-templates/ops/ui-case-run/SKILL.template.md)     | UI 用例执行          | test/records/（执行台账）           | —                                   | 单文件（SKILL）                         |
 
 ### C · 项目级（共 2 个）
 
@@ -89,8 +88,8 @@ SKILL，写入产物时连同这对标记删除。
 
 | Skill 模板                                                                    | 职责                                                                                              | 形态                      |
 |-------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|---------------------------|
-| [align-docs](references/skill-templates/project/align-docs/SKILL.template.md) | 文档编排器：对齐 / 解决漂移 / 文档初始化 / 旧文档清理与融合，按 L1→L2→L3 调用各 A 类与 B 类 skill | 薄壳单文件（SKILL.md）    |
-| [code-guide](references/skill-templates/project/code-guide/SKILL.template.md) | 给各子项目目录写 `AGENTS.md`（概览 / 代码地图 / 约定 / 红线）                                     | 多文件（SKILL + assets/） |
+| [align-docs](references/skill-templates/project/align-docs/SKILL.template.md) | 文档编排器：对齐 / 解决漂移 / 文档初始化 / 旧文档清理与融合，按 L1→L2 调用各 A 类与 B 类 skill | 薄壳单文件（SKILL.md）    |
+| [ddd-guide](references/skill-templates/project/ddd-guide/SKILL.template.md)   | 给各子项目目录写 `AGENTS.md`，按 DDD 维度给目录分类（定位 / 分类 / 结构 / 易错点 / 约定 / 红线）   | 多文件（SKILL + assets/） |
 
 落地规则：`SKILL.template.md` → 目标 `SKILL.md`（仅改名），其余条目保持相对目录结构原样复制；skill 目录归本 skill 所有，AI
 整目录覆盖——已存在也直接覆盖，可重入。模板为通用形态（不含项目实例内容），项目特定值在执行时现场读项目文档；项目专属内容写
@@ -128,12 +127,10 @@ SKILL，写入产物时连同这对标记删除。
 
 ## Skill 清单
 
-安装到目标项目根 `.opencode/skills/` 的 15 个 Skill：
+安装到目标项目根 `.opencode/skills/` 的 14 个 Skill：
 
-1. A 类 · 纯文档（8，管辖见「资产二」表）：`docs-business` / `docs-architecture` / `docs-data-model` /
-   `docs-domain` / `docs-structure` / `docs-changes` / `docs-draft` /
-   `docs-topics`。
-2. B 类 · 文档 + 资产（5）：`inbound-ops`（L3 Inbound 接口 → 代码映射）、`outbound-ops`（L3 Outbound 接口 → client 代码映射）、
-   `deploy-ops`（L3 部署说明书 + 部署资产 + 部署执行）、`test-ops`（写卡规范 + 正式用例卡 + 执行台账）、
-   `tools-ops`（工具集 AGENTS.md + Node CLI + 调用）。
-3. C · 项目级（2）：`align-docs`（对齐 / 初始化 / 旧文档处置）、`code-guide`（给各子项目目录写 `AGENTS.md`）。
+1. A 类 · 纯文档（7，管辖见「资产二」表）：`docs-business` / `docs-architecture` / `docs-data-model` /
+   `docs-domain` / `docs-changes` / `docs-draft` / `docs-topics`。
+2. B 类 · 文档 + 资产（5）：`inbound-ops`（Inbound 接口 → 代码映射）、`deploy-ops`（部署说明书 + 部署资产 + 部署执行）、
+   `tools-ops`（工具集 AGENTS.md + Node CLI + 调用）、`ui-case-manager`（UI 用例管控）、`ui-case-run`（UI 用例执行）。
+3. C · 项目级（2）：`align-docs`（对齐 / 初始化 / 旧文档处置）、`ddd-guide`（给各子项目目录写 `AGENTS.md`）。

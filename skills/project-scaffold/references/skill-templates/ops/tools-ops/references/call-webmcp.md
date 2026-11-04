@@ -1,7 +1,7 @@
 # 调用：页面调用型工具（webmcp）
 
 调 `webmcp` 触达 **前端页面**。核心是 **可用性绑定页面**：每个子工具只在 **它所属页面加载完成后**才真的能跑。项目相关的只有两张表（环境
-host、工具 ↔ 可用页面），在 `docs/tools/tools/webmcp/webmcp.md`。
+host、工具 ↔ 可用页面），在 `tools/webmcp/webmcp.md`。
 
 - 用途：驱动前端页面，执行 **页面代码预制** 的 WebMCP 子工具；本工具不内置任何子工具或流程，只做「连页面 → `--list` 枚举 →
   `--seq` 通用调用」。
@@ -10,7 +10,7 @@ host、工具 ↔ 可用页面），在 `docs/tools/tools/webmcp/webmcp.md`。
 
 ## 读取
 
-- 该类 `docs/tools/tools/webmcp/webmcp.md`——本项目只有两张表：环境参数（host）、子工具（工具 ↔ 可用页面）。
+- 该类 `tools/webmcp/webmcp.md`——本项目只有两张表：环境参数（host）、子工具（工具 ↔ 可用页面）。
 - 单工具用法：`--help`。
 
 ## 步骤
