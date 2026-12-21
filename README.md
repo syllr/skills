@@ -68,7 +68,7 @@ npx skills update -g -y
 
 | 技能                                                 | 描述                                                                                                                                                                                                                                      |
 |------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [gitee-comments](skills/gitee-comments/)             | 管理 Gitee 仓库提交（commit）的评审评论——程序化记录评审意见、列出未解决待办、回复线程、解决/删除评论；适合 AI 与团队成员共用一套留痕机制                                                                                                  |
+| [git-pr](skills/git-pr/)                             | 仓库 Pull Request 统一入口：PR 常规管理（创建/查看/修改/关闭/合并等）与评审评论增删查改回；按 origin 分流到 gitee CLI 或 gh CLI                                                                |
 | [score-prompt](skills/score-prompt/)                 | 对任意 LLM prompt / 文档跑 5 维度质量评分（Clarity/Conciseness/Actionability/Consistency/Minimal-slop）并迭代修复至目标分数                                                                                                               |
 | [skill-creator](skills/skill-creator/)               | 创建新的 OpenCode Skill，含目录结构、格式规范、路径解析与脚本模板                                                                                                                                                                         |
 

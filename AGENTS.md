@@ -6,7 +6,7 @@
 
 ```text
 skills/
-├── gitee-comments/             # Gitee 评审评论
+├── git-pr/                     # Git PR 统一入口（Gitee / GitHub）
 ├── project-scaffold/           # 项目脚手架（项目宪法 + 三类 Skill 模板）
 ├── score-prompt/               # Prompt/文档评分
 └── skill-creator/              # 创建和维护 Skill
