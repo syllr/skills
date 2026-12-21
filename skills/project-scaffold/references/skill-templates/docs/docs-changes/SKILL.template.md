@@ -57,7 +57,7 @@ DoD 验证通过后置待同步，文档同步完成后置已实行；删除前�
 
 - 目标层文档由对应 skill 维护：L1 业务流程 `docs-business`；L2 架构 `docs-architecture`、数据建模
   `docs-data-model`、领域 `docs-domain`；链外契约接口 `inbound-ops`、集成
-  部署 `deploy-ops`；各子项目 AGENTS.md 归 `ddd-guide`。
+  部署 `deploy-ops`；各子项目 AGENTS.md 归 `agent-guide`。
 - 变更的 DoD 验证由 AI 自持（根 AGENTS.md §3.7，standalone 下经工具跑）；工具访问经 `tools-ops` skill；用例的增删改与执行经
   `ui-case-manager` / `ui-case-run`，是 DoD 通过后另起的独立流程。
 - 漂移检查、记录与收口修复归 `docs-draft`：本 skill 只划定检查范围（改动的业务域，或偏技术改动波及的全链路）并在

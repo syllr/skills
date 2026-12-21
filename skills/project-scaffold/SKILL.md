@@ -3,7 +3,7 @@ name: project-scaffold
 description: >
   项目文档体系引导器（引导器 skill）——把本仓库持有的两类模板资产安装到目标项目的固定路径：
   ① 项目宪法（references/agents-templates/AGENTS.md，并入项目根 AGENTS.md 的受管区块）；
-  ② 全部 Skill（references/skill-templates/**，复制到项目级 .opencode/skills/：A 类纯文档 docs-* 7 个 + B 类文档资产 *-ops 5 个 + C 类项目级 align-docs / ddd-guide 2 个）。
+  ② 全部 Skill（references/skill-templates/**，复制到项目级 .opencode/skills/：A 类纯文档 docs-* 7 个 + B 类文档资产 *-ops 5 个 + C 类项目级 align-docs / agent-guide 2 个）。
   执行方式为 AI 读取项目现状与文件写入，无安装脚本、无命令行参数：AGENTS.md 由 AI 读入现有文件后把模板正文作为文件开头章节并入受管区块（无区块时插到开头，现有章节整体顺延在后），skill 目录由 AI 整目录复制覆盖（归本 skill 所有、可重入）。
   本 skill 只安装项目宪法与 Skill 资产，不生成业务文档（docs/** 正文），不负责文档-代码对齐/文档初始化/目录同步（归 `align-docs` skill）；漂移由 `docs-changes` 与 `align-docs` 发起、`docs-draft` 记录与修复。仅用户手动调用时触发，不自动触发。
 ---
@@ -39,7 +39,7 @@ description: >
 
 ### 资产一：项目宪法（`references/agents-templates/AGENTS.md`）
 
-单文件，并入项目根 `AGENTS.md`，即「项目宪法」章节：文档体系与目录架构 + 跨目录通用规范 + 三类 Skill 路由 + 通用纪律。项目宪法必须位于
+单文件，并入项目根 `AGENTS.md`，即「项目宪法」章节：文档体系指针 + 目录架构 + 跨目录通用规范。项目宪法必须位于
 `AGENTS.md` 的最前面：宪法章节排第一，项目自有章节（含例外与补充）一律顺延在后；文件原本已按章节编号时（如「第一章」），整体后移保持连续
 （原「第一章」→「第二章」）。以受管区块标识包裹，落位与顺延规则见「执行流程 · 步骤二」。
 
@@ -86,10 +86,10 @@ SKILL，写入产物时连同这对标记删除。
 
 面向整个项目、不按链内层次划分的 skill。
 
-| Skill 模板                                                                    | 职责                                                                                              | 形态                      |
-|-------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|---------------------------|
-| [align-docs](references/skill-templates/project/align-docs/SKILL.template.md) | 文档编排器：对齐 / 解决漂移 / 文档初始化 / 旧文档清理与融合，按 L1→L2 调用各 A 类与 B 类 skill | 薄壳单文件（SKILL.md）    |
-| [ddd-guide](references/skill-templates/project/ddd-guide/SKILL.template.md)   | 给各子项目目录写 `AGENTS.md`，按 DDD 维度给目录分类（定位 / 分类 / 结构 / 易错点 / 约定 / 红线）   | 多文件（SKILL + assets/） |
+| Skill 模板                                                                      | 职责                                                                                           | 形态                      |
+|---------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|---------------------------|
+| [align-docs](references/skill-templates/project/align-docs/SKILL.template.md)   | 文档编排器：对齐 / 解决漂移 / 文档初始化 / 旧文档清理与融合，按 L1→L2 调用各 A 类与 B 类 skill | 薄壳单文件（SKILL.md）    |
+| [agent-guide](references/skill-templates/project/agent-guide/SKILL.template.md) | 给各子项目目录写 `AGENTS.md`，维护常驻规则与目录索引（定位 / 约定 / 易错点 / 红线）            | 多文件（SKILL + assets/） |
 
 落地规则：`SKILL.template.md` → 目标 `SKILL.md`（仅改名），其余条目保持相对目录结构原样复制；skill 目录归本 skill 所有，AI
 整目录覆盖——已存在也直接覆盖，可重入。模板为通用形态（不含项目实例内容），项目特定值在执行时现场读项目文档；项目专属内容写
@@ -133,4 +133,4 @@ SKILL，写入产物时连同这对标记删除。
    `docs-domain` / `docs-changes` / `docs-draft` / `docs-topics`。
 2. B 类 · 文档 + 资产（5）：`inbound-ops`（Inbound 接口 → 代码映射）、`deploy-ops`（部署说明书 + 部署资产 + 部署执行）、
    `tools-ops`（工具集 AGENTS.md + Node CLI + 调用）、`ui-case-manager`（UI 用例管控）、`ui-case-run`（UI 用例执行）。
-3. C · 项目级（2）：`align-docs`（对齐 / 初始化 / 旧文档处置）、`ddd-guide`（给各子项目目录写 `AGENTS.md`）。
+3. C · 项目级（2）：`align-docs`（对齐 / 初始化 / 旧文档处置）、`agent-guide`（给各子项目目录写 `AGENTS.md`）。
